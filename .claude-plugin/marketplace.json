@@ -1,0 +1,47 @@
+{
+  "name": "lumin-ai",
+  "owner": {
+    "name": "Miguel Ferreira (LUMIN AI)"
+  },
+  "metadata": {
+    "description": "Marketplace LUMIN AI — kit de engenharia para Claude Code (fork do ECC, MIT)"
+  },
+  "plugins": [
+    {
+      "name": "lumin-ai",
+      "source": "./",
+      "description": "LUMIN AI Engineering Kit (fork do ECC, MIT) - 75 agents, 334 skills, 101 legacy command shims, hooks, regras e workflows, mais skills LUMIN: marca, pt-PT, Supabase multi-empresa, Netlify, HTML single-file e Android nativo.",
+      "version": "2.2.3",
+      "author": {
+        "name": "Miguel Ferreira (LUMIN AI)"
+      },
+      "homepage": "https://luminai.pt",
+      "repository": "https://github.com/mistwr/lumin-ai-kit",
+      "license": "MIT",
+      "keywords": [
+        "lumin-ai",
+        "agents",
+        "skills",
+        "hooks",
+        "commands",
+        "tdd",
+        "code-review",
+        "security",
+        "best-practices"
+      ],
+      "category": "workflow",
+      "tags": [
+        "lumin-ai",
+        "agents",
+        "skills",
+        "hooks",
+        "commands",
+        "tdd",
+        "code-review",
+        "security",
+        "best-practices"
+      ],
+      "strict": false
+    }
+  ]
+}

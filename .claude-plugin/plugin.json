@@ -1,0 +1,46 @@
+{
+  "name": "lumin-ai",
+  "version": "2.2.3",
+  "description": "LUMIN AI Engineering Kit (fork do ECC, MIT) - 75 agents, 334 skills, 101 legacy command shims, hooks, regras e workflows, mais skills LUMIN: marca, pt-PT, Supabase multi-empresa, Netlify, HTML single-file e Android nativo.",
+  "author": {
+    "name": "Miguel Ferreira (LUMIN AI)"
+  },
+  "homepage": "https://luminai.pt",
+  "repository": "https://github.com/mistwr/lumin-ai-kit",
+  "license": "MIT",
+  "keywords": [
+    "lumin-ai",
+    "claude-code",
+    "agents",
+    "skills",
+    "hooks",
+    "rules",
+    "tdd",
+    "code-review",
+    "security",
+    "workflow",
+    "automation",
+    "best-practices"
+  ],
+  "userConfig": {
+    "hooks_enabled": {
+      "type": "boolean",
+      "title": "Enable LUMIN AI hooks",
+      "description": "Run LUMIN AI's local lifecycle, quality, and safety automation. Disable this to keep skills and commands without local hook automation.",
+      "default": true
+    },
+    "hook_profile": {
+      "type": "string",
+      "title": "LUMIN AI hook profile",
+      "description": "Choose minimal, standard, or strict. Invalid values safely fall back to standard.",
+      "default": "standard"
+    }
+  },
+  "mcpServers": {},
+  "skills": [
+    "./skills/"
+  ],
+  "commands": [
+    "./commands/"
+  ]
+}
