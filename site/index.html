@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIN AI Engineering Kit — Claude Code</title>
+<meta name="description" content="Kit de engenharia LUMIN AI para o Claude Code: 75 agentes, 334 skills, hooks e regras, com a camada LUMIN para Supabase, Netlify, pt-PT e Android nativo.">
+<meta name="theme-color" content="#07070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070b;--surface:#111118;--surface2:#16161f;--border:#1f1f2a;--accent:#a0ffb8;--text:#e8e8f0;--muted:#8a8a9a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Syne',sans-serif;letter-spacing:-.02em;line-height:1.1}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,7,11,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--text);display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;font-size:13px}
+nav ul a{color:var(--muted)}
+nav ul a:hover{color:var(--accent)}
+.hero{padding:88px 0 64px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgba(160,255,184,.13),transparent 65%);pointer-events:none}
+.tag{display:inline-block;border:1px solid var(--border);background:var(--surface);color:var(--accent);font-size:12px;padding:6px 12px;border-radius:999px;margin-bottom:24px}
+.hero h1{font-size:clamp(32px,8.5vw,76px);overflow-wrap:break-word;font-weight:800;max-width:900px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:640px;margin:22px 0 34px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--border);color:var(--text);background:var(--surface)}
+.btn.primary{background:var(--accent);color:#07070b;border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:56px}
+.stat{background:var(--surface);padding:22px}
+.stat b{display:block;font-family:'Syne',sans-serif;font-size:34px;color:var(--accent)}
+.stat small{color:var(--muted);font-size:12px}
+section{padding:72px 0;border-top:1px solid var(--border)}
+.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:12px}
+section h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:14px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .2s}
+.card:hover{border-color:rgba(160,255,184,.4)}
+.card .k{font-size:11px;color:var(--accent);border:1px solid rgba(160,255,184,.3);border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px}
+.card code{color:var(--text)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list{list-style:none}
+.list li{padding:12px 0;border-bottom:1px solid var(--border);color:var(--muted);font-size:14px;display:flex;gap:12px}
+.list li:before{content:"→";color:var(--accent)}
+.list b{color:var(--text);font-weight:700}
+.steps{counter-reset:s;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.step,.wrap>pre{min-width:0}
+body{overflow-x:hidden}
+.step{counter-increment:s;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 22px 22px 70px;position:relative}
+.step:before{content:counter(s);position:absolute;left:22px;top:20px;width:32px;height:32px;border-radius:10px;background:var(--accent);color:#07070b;font-family:'Syne',sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:17px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:13px;margin-bottom:10px}
+pre{max-width:100%;padding-right:84px;background:#0c0c12;border:1px solid var(--border);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;position:relative}
+pre code{color:var(--accent);white-space:pre}
+.copy{position:absolute;top:8px;right:8px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:11px;padding:6px 10px;cursor:pointer;min-height:32px}
+.copy.ok{color:var(--accent);border-color:var(--accent)}
+.note{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--muted);font-size:13px;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--accent);font-weight:700;font-size:12px}
+td:first-child{white-space:nowrap;color:var(--text)}
+td{color:var(--muted)}
+.tbl{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:8px 14px;overflow-x:auto}
+footer{border-top:1px solid var(--border);padding:36px 0 48px;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav ul{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:56px 0 40px}section{padding:52px 0}.step{padding:62px 18px 18px}.step:before{top:18px;left:18px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><span class="dot"></span>LUMIN AI Kit</a>
+    <ul>
+      <li><a href="#camada">Camada LUMIN</a></li>
+      <li><a href="#ecc">Base ECC</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+      <li><a href="#perfis">Perfis</a></li>
+      <li><a href="https://github.com/mistwr/lumin-ai-kit">GitHub</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">Plugin para Claude Code · v2.2.3</span>
+    <h1>O motor de engenharia do <span>universo LUMIN AI</span></h1>
+    <p>Agentes, skills, hooks e regras para o Claude Code construir produtos LUMIN bem à primeira: Supabase multi-empresa, Netlify, HTML single-file, Android nativo e tudo em pt-PT.</p>
+    <div class="btns">
+      <a class="btn primary" href="#instalar">Instalar agora</a>
+      <a class="btn" href="https://github.com/mistwr/lumin-ai-kit">Ver no GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>75</b><small>agentes especializados</small></div>
+      <div class="stat"><b>334</b><small>skills sob pedido</small></div>
+      <div class="stat"><b>101</b><small>comandos</small></div>
+      <div class="stat"><b>6</b><small>skills exclusivas LUMIN</small></div>
+    </div>
+  </div>
+</header>
+
+<section id="camada">
+  <div class="wrap">
+    <div class="eyebrow">Camada LUMIN</div>
+    <h2>Feito à medida do teu stack</h2>
+    <p class="lead">Seis skills, três agentes e dois comandos que ensinam o Claude Code a trabalhar como a LUMIN trabalha.</p>
+    <div class="grid">
+      <div class="card"><span class="k">skill</span><h3>lumin-brand</h3><p>Fundo <code>#07070b</code>, verde <code>#a0ffb8</code>, Syne + Space Mono. Nomes <code>LUMIN &lt;Nome&gt;</code> e <code>pt.lumin.&lt;nome&gt;</code>.</p></div>
+      <div class="card"><span class="k">skill</span><h3>lumin-stack</h3><p>Escolhe o stack certo: HTML single-file, Next.js + Supabase ou Android nativo. Hosting em Netlify, sem Vercel nem Railway.</p></div>
+      <div class="card"><span class="k">skill</span><h3>lumin-supabase</h3><p>Multi-empresa com RLS desde o dia 1. Roles super_admin, admin, supervisor e vendedor.</p></div>
+      <div class="card"><span class="k">skill</span><h3>lumin-ptpt-copy</h3><p>Português de Portugal, não do Brasil. Formatos PT, RGPD, ANACOM, telecom e energia.</p></div>
+      <div class="card"><span class="k">skill</span><h3>lumin-mobile-ship</h3><p>Ficheiros completos e verificados para colar no GitHub pelo telemóvel. Adeus JS corrompido.</p></div>
+      <div class="card"><span class="k">skill</span><h3>lumin-android-native</h3><p>Kotlin + Compose, APK/AAB gerado em GitHub Actions sem PC, checklist completa da Google Play.</p></div>
+      <div class="card"><span class="k">agente</span><h3>lumin-architect</h3><p>Planeia qualquer produto novo: stack, MVP, ficheiros, dados com RLS, deploy e riscos.</p></div>
+      <div class="card"><span class="k">agente</span><h3>lumin-ptpt-reviewer</h3><p>Apanha brasileirismos, formatos errados e falhas de RGPD antes de publicar.</p></div>
+      <div class="card"><span class="k">agente</span><h3>lumin-android-builder</h3><p>Resolve builds Android que falham e prepara releases para a Play Store.</p></div>
+    </div>
+    <div class="two" style="margin-top:14px">
+      <div class="card"><span class="k">comando</span><h3>/lumin-novo</h3><p>Arranca um projeto LUMIN do zero: stack, estrutura, marca, base de dados e deploy de uma vez.</p></div>
+      <div class="card"><span class="k">comando</span><h3>/lumin-ship</h3><p>Verifica JS/HTML, segredos, pt-PT e RLS. Só publica depois de confirmares.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ecc">
+  <div class="wrap">
+    <div class="eyebrow">Base ECC</div>
+    <h2>Tudo o que o ECC já faz</h2>
+    <p class="lead">O kit assenta no ECC, um dos sistemas de agentes mais usados para o Claude Code (MIT). Vem tudo incluído.</p>
+    <ul class="list">
+      <li><span><b>Planeamento e arquitetura</b> — planner, architect, code-architect</span></li>
+      <li><span><b>Code review</b> — revisores para TypeScript, React, Kotlin, Python e mais 20 linguagens</span></li>
+      <li><span><b>Build fix</b> — resolvem erros de build React, Kotlin, Gradle, Swift, Go</span></li>
+      <li><span><b>Segurança</b> — security-reviewer e o scanner AgentShield para prompts, hooks, MCP e segredos</span></li>
+      <li><span><b>TDD e testes</b> — tdd-guide, e2e-runner, pr-test-analyzer</span></li>
+      <li><span><b>Memória contínua</b> — resumos de sessão e aprendizagem automática entre conversas</span></li>
+      <li><span><b>Hooks de qualidade</b> — perfis minimal, standard e strict</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <div class="eyebrow">Instalar</div>
+    <h2>Três passos no Claude Code</h2>
+    <p class="lead">No computador, com o Claude Code 2.1 ou mais recente.</p>
+    <div class="steps">
+      <div class="step">
+        <h3>Adicionar o marketplace LUMIN</h3>
+        <p>Dentro do Claude Code:</p>
+        <pre><code>/plugin marketplace add https://github.com/mistwr/lumin-ai-kit</code><button class="copy">copiar</button></pre>
+      </div>
+      <div class="step">
+        <h3>Instalar o plugin</h3>
+        <pre><code>/plugin install lumin-ai@lumin-ai</code><button class="copy">copiar</button></pre>
+        <p style="margin-top:10px">Os comandos ficam com prefixo: <code>/lumin-ai:lumin-novo</code>, <code>/lumin-ai:plan</code>.</p>
+      </div>
+      <div class="step">
+        <h3>Copiar as regras</h3>
+        <p>Os plugins do Claude Code não instalam regras. No terminal, dentro do repo clonado:</p>
+        <pre><code>mkdir -p ~/.claude/rules
+cp -r rules/common rules/web rules/typescript rules/kotlin rules/lumin ~/.claude/rules/</code><button class="copy">copiar</button></pre>
+      </div>
+    </div>
+    <div class="note">Se tiveres o ECC original instalado, remove-o primeiro para não duplicares agentes e hooks.</div>
+  </div>
+</section>
+
+<section id="perfis">
+  <div class="wrap">
+    <div class="eyebrow">Instalação seletiva</div>
+    <h2>Perfis de instalação</h2>
+    <p class="lead">Para outras ferramentas (Cursor, Codex, OpenCode, Gemini) ou para instalar só uma parte.</p>
+    <pre><code>git clone https://github.com/mistwr/lumin-ai-kit
+cd lumin-ai-kit
+./install.sh --profile lumin --target claude</code><button class="copy">copiar</button></pre>
+    <div class="tbl" style="margin-top:18px">
+      <table>
+        <tr><th>Perfil</th><th>O que instala</th></tr>
+        <tr><td>lumin</td><td>Perfil developer + skills LUMIN. Recomendado.</td></tr>
+        <tr><td>developer</td><td>Regras, agentes, comandos, hooks, linguagens, base de dados, qualidade e LUMIN.</td></tr>
+        <tr><td>minimal</td><td>Regras, agentes e comandos, sem hooks.</td></tr>
+        <tr><td>full</td><td>Tudo, incluindo os 36 módulos ECC e LUMIN.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 LUMIN AI · Miguel Ferreira</span>
+    <span>Baseado no <a href="https://github.com/affaan-m/ECC">ECC</a> de Affaan Mustafa · Licença MIT</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentNode.querySelector('code').innerText;
+    var done=function(){b.textContent='copiado';b.classList.add('ok');setTimeout(function(){b.textContent='copiar';b.classList.remove('ok')},1600)};
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,function(){})}
+  });
+});
+</script>
+</body>
+</html>
+<!-- FIM DO FICHEIRO — site/index.html -->
